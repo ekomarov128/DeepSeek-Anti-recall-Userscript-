@@ -4,6 +4,7 @@
 [![Platform](https://img.shields.io/badge/platform-Tampermonkey-black.svg)](https://www.tampermonkey.net/)
 [![Tested On](https://img.shields.io/badge/tested--on-Chrome-blue.svg)](https://www.google.com/chrome/)
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-orange.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+[![CodSpeed](https://img.shields.io/endpoint?url=https://codspeed.io/badge.json)](https://app.codspeed.io/ekomarov128/DeepSeek-Anti-recall-Userscript-?utm_source=badge)
 
 <img width="939" height="549" alt="blocked" src="https://github.com/user-attachments/assets/f08495c5-e7e8-4e51-b419-7c328628983b" />
 
@@ -62,6 +63,18 @@ When DeepSeek generates a response that fails internal safety filters (`CONTENT_
 * **Token Consumption:** Re-injecting context increases prompt length. Use the **"Clear"** button in the banner when the old context is no longer relevant.
 * **Compatibility:** Optimized for the latest web version of DeepSeek.
 * **I18n:** Automatically switches between English and Russian based on browser settings.
+
+## 🧪 Tests and Benchmarks
+
+The `bench/` folder loads the unmodified userscript in a small fake browser (Node.js) and drives its `fetch` and `XMLHttpRequest` hooks with DeepSeek-style SSE streams, history payloads and shadow-context prompts.
+
+```sh
+npm install
+npm test        # checks that the hooks behave as expected
+npm run bench   # benchmarks the stream filtering, history patching and re-injection
+```
+
+Benchmarks run on every pull request with [CodSpeed](https://app.codspeed.io/ekomarov128/DeepSeek-Anti-recall-Userscript-), which reports performance changes before merge.
 
 ## ⚖️ License
 
